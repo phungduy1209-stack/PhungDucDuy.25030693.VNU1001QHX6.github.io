@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio Số — Phùng Đức Duy (25030693) | USSH VNU</title>
+  <style>
+    :root {
+      --navy-950: #03091a;
+      --navy-900: #071436;
+      --navy-800: #0e2561;
+      --navy-700: #183c99;
+      --gold-100: #fff8dc;
+      --gold-300: #f6df85;
+      --gold-500: #d4af37;
+      --glass: rgba(10, 25, 68, 0.74);
+      --border: rgba(246, 223, 133, 0.34);
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Segoe UI", Roboto, system-ui, sans-serif;
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.68;
+      background:
+        radial-gradient(ellipse at 15% 12%, rgba(44, 108, 255, 0.28), transparent 45%),
+        radial-gradient(ellipse at 85% 20%, rgba(212, 175, 55, 0.18), transparent 42%),
+        linear-gradient(160deg, var(--navy-900) 0%, var(--navy-950) 65%, #020510 100%);
+    }
+
+    /* Sparkly Starfield Overlay */
+    .sparkle-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        radial-gradient(2px 2px at 12% 18%, rgba(255, 248, 220, 0.9), transparent),
+        radial-gradient(1.5px 1.5px at 28% 72%, rgba(246, 223, 133, 0.8), transparent),
+        radial-gradient(2.5px 2.5px at 64% 26%, rgba(255, 255, 255, 0.85), transparent),
+        radial-gradient(1.5px 1.5px at 82% 62%, rgba(246, 223, 133, 0.9), transparent),
+        radial-gradient(2px 2px at 47% 86%, rgba(147, 197, 253, 0.75), transparent);
+      animation: twinkle 4.5s ease-in-out infinite alternate;
+    }
+    @keyframes twinkle {
+      0% { opacity: 0.45; filter: brightness(0.95); }
+      100% { opacity: 1; filter: brightness(1.35); }
+    }
+
+    #fx-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Royal Curtain Intro */
+    #curtain-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+    #curtain-overlay.done {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .curtain-panel {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      width: 50vw;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          #08194a 0px,
+          #14378c 24px,
+          #061236 48px
+        );
+      box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.75);
+      transition: transform 1.35s cubic-bezier(0.77, 0, 0.175, 1);
+      z-index: 91;
+    }
+    .curtain-left { left: 0; border-right: 4px solid var(--gold-300); }
+    .curtain-right { right: 0; border-left: 4px solid var(--gold-300); }
+    #curtain-overlay.open .curtain-left { transform: translateX(-102%); }
+    #curtain-overlay.open .curtain-right { transform: translateX(102%); }
+
+    .curtain-center {
+      position: relative;
+      z-index: 95;
+      text-align: center;
+      padding: 32px 26px;
+      border-radius: 24px;
+      background: rgba(5, 14, 42, 0.86);
+      border: 1.5px solid var(--gold-300);
+      box-shadow: 0 0 50px rgba(212, 175, 55, 0.4);
+      max-width: 540px;
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+    #curtain-overlay.open .curtain-center {
+      opacity: 0;
+      transform: scale(0.92);
+    }
+    .curtain-badge {
+      color: var(--gold-300);
+      letter-spacing: 0.14em;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .curtain-title {
+      font-size: clamp(1.6rem, 3.6vw, 2.4rem);
+      font-weight: 800;
+      background: linear-gradient(90deg, var(--gold-100), var(--gold-300), var(--gold-500), var(--gold-100));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+    }
+    .curtain-sub { color: var(--muted); margin-bottom: 22px; }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-100), var(--gold-300), var(--gold-500));
+      color: #071436;
+      border: none;
+      padding: 13px 28px;
+      border-radius: 999px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 28px rgba(246, 223, 133, 0.45);
+      transition: transform 0.2s ease;
+    }
+    .btn-gold:hover { transform: translateY(-2px) scale(1.03); }
+
+    /* Sticky Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(14px);
+      background: rgba(4, 12, 34, 0.82);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand { font-weight: 800; color: var(--gold-300); }
+    .nav-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    .pill-btn {
+      background: rgba(24, 60, 153, 0.48);
+      color: var(--gold-100);
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .pill-btn:hover, .pill-btn.active {
+      background: rgba(212, 175, 55, 0.28);
+      border-color: var(--gold-300);
+      color: #fff;
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 5;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 34px 20px 84px;
+    }
+
+    .tab-panel { display: none; animation: fadeIn 0.35s ease; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero Card */
+    .hero {
+      background: linear-gradient(135deg, rgba(16, 43, 115, 0.86), rgba(5, 13, 38, 0.94));
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 34px;
+      display: grid;
+      grid-template-columns: 225px 1fr;
+      gap: 30px;
+      align-items: center;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.48);
+      margin-bottom: 28px;
+    }
+    @media (max-width: 780px) {
+      .hero { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+    }
+
+    .portrait-ring {
+      width: 205px;
+      height: 205px;
+      border-radius: 24px;
+      padding: 4px;
+      background: linear-gradient(135deg, var(--gold-100), var(--gold-500), var(--gold-300));
+      box-shadow: 0 0 36px rgba(246, 223, 133, 0.42);
+    }
+    .portrait-box {
+      width: 100%;
+      height: 100%;
+      border-radius: 20px;
+      overflow: hidden;
+      background: #0a1f56;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .portrait-box img { width: 100%; height: 100%; object-fit: cover; }
+
+    .kicker {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.18);
+      border: 1px solid var(--border);
+      color: var(--gold-300);
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    h1 { font-size: clamp(1.7rem, 3.2vw, 2.45rem); margin-bottom: 8px; }
+    .meta-line { color: var(--gold-100); margin-bottom: 14px; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+    .card {
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.32);
+    }
+    .card h2, .card h3 { color: var(--gold-300); margin-bottom: 10px; }
+
+    /* Project Selector & Accordion */
+    .project-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+    .project-card {
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 26px;
+      margin-bottom: 22px;
+    }
+    .project-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid rgba(246, 223, 133, 0.22);
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+    }
+    .tag-gold {
+      background: rgba(212, 175, 55, 0.16);
+      color: var(--gold-300);
+      border: 1px solid var(--border);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .media-slot {
+      margin-top: 14px;
+      border-radius: 14px;
+      border: 1px dashed var(--border);
+      background: rgba(4, 12, 34, 0.72);
+      padding: 14px;
+      text-align: center;
+    }
+    .media-slot img {
+      max-width: 100%;
+      max-height: 360px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: block;
+      margin: 0 auto 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 0.9rem;
+    }
+    th, td {
+      border: 1px solid rgba(246, 223, 133, 0.25);
+      padding: 9px 11px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: rgba(24, 60, 153, 0.55); color: var(--gold-100); }
+
+    ul, ol { margin-left: 20px; }
+    li { margin-bottom: 6px; }
+    code {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 2px 6px;
+      border-radius: 6px;
+      color: var(--gold-100);
+    }
+
+    /* Lightbox */
+    #lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 18, 0.92);
+      z-index: 120;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    #lightbox.open { display: flex; }
+    #lightbox img { max-width: 92vw; max-height: 88vh; border-radius: 14px; border: 2px solid var(--gold-300); }
+
+    footer {
+      text-align: center;
+      padding: 32px 18px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      position: relative;
+      z-index: 5;
+    }
+  </style>
+</head>
+<body>
+  <div class="sparkle-layer"></div>
+  <canvas id="fx-canvas"></canvas>
+
+  <!-- Royal Curtain -->
+  <div id="curtain-overlay">
+    <div class="curtain-panel curtain-left"></div>
+    <div class="curtain-panel curtain-right"></div>
+    <div class="curtain-center">
+      <div class="curtain-badge">USSH VNU • VNU1001 K70 QHX6</div>
+      <div class="curtain-title">DIGITAL PORTFOLIO</div>
+      <p class="curtain-sub">
+        Phùng Đức Duy (25030693) — Nhập môn Công nghệ số &amp; Ứng dụng Trí tuệ nhân tạo
+      </p>
+      <button class="btn-gold" id="open-curtain-btn">✨ Vén rèm • Bật nhạc &amp; Cánh hoa</button>
+    </div>
+  </div>
+
+  <!-- Topbar -->
+  <header class="topbar">
+    <div class="brand">👑 Portfolio • Phùng Đức Duy</div>
+    <nav class="nav-group">
+      <button class="pill-btn active" data-tab="intro">Giới thiệu</button>
+      <button class="pill-btn" data-tab="projects">Dự án (6 bài + Diễn ngôn)</button>
+      <button class="pill-btn" data-tab="summary">Tổng kết</button>
+      <button class="pill-btn" id="music-btn">🎵 Nhạc: Tắt</button>
+      <button class="pill-btn active" id="petals-btn">🌸 Cánh hoa: Bật</button>
+      <button class="pill-btn" id="replay-curtain-btn">🎭 Xem lại rèm</button>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <!-- TAB 1: GIỚI THIỆU -->
+    <section class="tab-panel active" id="tab-intro">
+      <div class="hero">
+        <div>
+          <div class="portrait-ring">
+            <div class="portrait-box" onclick="document.getElementById('portrait-input').click()">
+              <img id="portrait-img" src="assets/chichonnn_2.jpg" alt="Ảnh chân dung Phùng Đức Duy" onerror="this.style.display='none'; document.getElementById('portrait-fallback').style.display='block';" />
+              <div id="portrait-fallback" style="padding:14px;text-align:center;color:var(--gold-100);">
+                <div style="font-size:2rem;font-weight:800;color:var(--gold-300);">PĐD</div>
+                <div style="font-size:0.8rem;">Nhấp để tải ảnh chân dung<br/>(hoặc đặt <code>assets/chichonnn_2.jpg</code>)</div>
+              </div>
+            </div>
+          </div>
+          <input type="file" id="portrait-input" accept="image/*" style="display:none;" />
+        </div>
+        <div>
+          <span class="kicker">KHOA HỌC QUẢN LÝ • KHÓA K70</span>
+          <h1>Phùng Đức Duy — MSSV: 25030693</h1>
+          <div class="meta-line">Trường Đại học Khoa học Xã hội và Nhân văn (ĐHQGHN) • Lớp: VNU1001 K70 QHX6</div>
+          <p style="color:var(--muted);">
+            Portfolio kỹ thuật số tổng hợp toàn bộ sản phẩm thực hành môn <em>Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo</em>,
+            từ thao tác tệp/thư mục, đánh giá nguồn học thuật, kỹ thuật Prompt, điều phối dự án nhóm, sáng tạo nội dung với AI
+            đến liêm chính học thuật và phân tích diễn ngôn truyền thông.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2>🎯 Mục tiêu học tập &amp; Định hướng</h2>
+          <p>
+            Kết hợp nền tảng Khoa học Quản lý với tư duy số và AI có trách nhiệm để điều phối dự án, nghiên cứu chính sách
+            và phát triển các sản phẩm sáng tạo mang giá trị thực tiễn cho cộng đồng.
+          </p>
+        </div>
+        <div class="card">
+          <h2>📌 Mục tiêu Portfolio</h2>
+          <p>
+            Lưu trữ tập trung, minh bạch quy trình và trưng bày minh chứng cho 6 bài tập thành phần cùng báo cáo phân tích diễn ngôn,
+            hướng tới chuẩn đánh giá <strong>Xuất sắc (8,1–10 điểm)</strong>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: DỰ ÁN -->
+    <section class="tab-panel" id="tab-projects">
+      <div class="project-nav" id="project-pills">
+        <button class="pill-btn active" data-target="p1">Bài 1: Tệp &amp; Thư mục</button>
+        <button class="pill-btn" data-target="p2">Bài 2: Nguồn học thuật</button>
+        <button class="pill-btn" data-target="p3">Bài 3: Viết Prompt</button>
+        <button class="pill-btn" data-target="p4">Bài 4: Hợp tác nhóm</button>
+        <button class="pill-btn" data-target="p5">Bài 5: AI Sáng tạo (Chi Chon)</button>
+        <button class="pill-btn" data-target="p6">Bài 6: AI Có trách nhiệm</button>
+        <button class="pill-btn" data-target="p7">Bổ sung: Diễn ngôn AI</button>
+      </div>
+
+      <!-- Bài 1 -->
+      <article class="project-card" id="p1">
+        <div class="project-header">
+          <div>
+            <span class="tag-gold">Bài 1 • Mục 1.4 / Máy tính &amp; Thiết bị ngoại vi</span>
+            <h2 style="margin-top:8px;">Thao tác cơ bản với tệp tin và thư mục</h2>
+          </div>
+        </div>
+        <p><strong>Mục tiêu:</strong> Thành thạo thao tác quản lý tệp và thư mục trên Windows File Explorer theo cấu trúc chuẩn.</p>
+        <p style="margin-top:6px;"><strong>Quy trình (12 bước):</strong></p>
+        <ol>
+          <li>Mở File Explorer (<code>Windows + E</code>).</li>
+          <li>Truy cập <code>This PC</code> → ổ <code>D:</code>.</li>
+          <li>Tạo thư mục <code>ThucHanh_PhungDucDuy</code>.</li>
+          <li>Mở thư mục vừa tạo.</li>
+          <li>Tạo tệp <code>GhiChu.txt</code>.</li>
+          <li>Đổi tên thành <code>GhiChuQuanTrong.txt</code>.</li>
+          <li>Tạo thư mục con <code>TaiLieu</code>.</li>
+          <li>Sao chép (<code>Ctrl+C</code> / <code>Ctrl+V</code>) <code>GhiChuQuanTrong.txt</code> vào <code>TaiLieu</code>.</li>
+          <li>Tạo <code>DiChuyen.txt</code> và di chuyển (<code>Ctrl+X</code> / <code>Ctrl+V</code>) sang <code>TaiLieu</code>.</li>
+          <li>Xóa <code>GhiChuQuanTrong.txt</code> vào Recycle Bin.</li>
+          <li>Xóa vĩnh viễn <code>DiChuyen.txt</code> (<code>Shift + Delete</code>).</li>
+          <li>Khôi phục tệp từ Recycle Bin (<code>Restore</code>).</li>
+        </ol>
+        <div class="media-slot">
+          <img id="img-p1" alt="Minh họa Bài 1" style="display:none;" />
+          <div style="font-size:0.86rem;color:var(--muted);">
+            Chèn ảnh chụp màn hình File Explorer Bài 1:
+            <input type="file" accept="image/*" onchange="bindPreview(this, 'img-p1')" />
+          </div>
+        </div>
+      </article>
+
+      <!-- Bài 2 -->
+      <article class="project-card" id="p2">
+        <div class="project-header">
+          <div>
+            <span class="tag-gold">Bài 2 • Mục 2.4 / Khai thác dữ liệu &amp; thông tin</span>
+            <h2 style="margin-top:8px;">Tìm kiếm và đánh giá thông tin học thuật (HRM Startup VN)</h2>
+          </div>
+        </div>
+        <p>
+          <strong>Mục tiêu:</strong> Thu thập và đánh giá 10 nguồn tài liệu về quản lý nguồn nhân lực trong startup &amp; SMEs tại Việt Nam
+          theo 5 tiêu chí (Tác giả, Xuất bản, Phương pháp, Trích dẫn, Tính cập nhật) và chuẩn hóa Harvard.
+        </p>
+        <table>
+          <thead>
+            <tr><th>STT</th><th>Nguồn / Tác giả</th><th>Loại hình</th><th>Độ tin cậy</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>Nguyen &amp; Pham (2021) — HRM &amp; hiệu quả startup VN</td><td>Bài báo (SEM)</td><td>Rất cao</td></tr>
+            <tr><td>2</td><td>Tran (2022) — Giữ chân nhân sự SMEs</td><td>Bài báo (SSCI/Q1)</td><td>Rất cao</td></tr>
+            <tr><td>3</td><td>Le &amp; Vo (2020) — Lãnh đạo &amp; gắn kết startup tech</td><td>Bài báo (Elsevier)</td><td>Rất cao</td></tr>
+            <tr><td>4</td><td>Vu &amp; Doan (2023) — Chuyển đổi số HRM</td><td>Bài báo (Q1 SSCI)</td><td>Rất cao</td></tr>
+            <tr><td>5</td><td>Pham, Hoang &amp; Nguyen (2019) — Green HRM VN</td><td>Bài báo (UEH)</td><td>Cao</td></tr>
+            <tr><td>6–7</td><td>Armstrong &amp; Taylor (2020); Dessler (2020)</td><td>Sách giáo trình</td><td>Rất cao</td></tr>
+            <tr><td>8–10</td><td>ILO (2023); Navigos Group (2023); Bộ LĐ-TB&amp;XH (2023)</td><td>Báo cáo / Số liệu</td><td>Cao – Rất cao</td></tr>
+          </tbody>
+        </table>
+      </article>
+
+      <!-- Bài 3 -->
+      <article class="project-card" id="p3">
+        <div class="project-header">
+          <div>
+            <span class="tag-gold">Bài 3 • Mục 3.4 / Tổng quan về AI</span>
+            <h2 style="margin-top:8px;">Viết Prompt hiệu quả cho các tác vụ học tập</h2>
+          </div>
+        </div>
+        <p>
+          Thiết kế Prompt 3 cấp độ (<em>Basic</em> → <em>Improved</em> → <em>Advanced: Role + CoT + Few-Shot / Analogy / Bloom</em>)
+          cho 3 tác vụ: (1) Tóm tắt học thuật, (2) Giải thích khái niệm (ví dụ Overfitting), (3) Tạo bộ câu hỏi ôn tập.
+        </p>
+        <p style="margin-top:8px;"><strong>Khung C.L.E.A.R:</strong> Concise &amp; Contextual • Logical Structure • Explicit Constraints • Active Learning Focused • Reflective Iteration.</p>
+      </article>
+
+      <!-- Bài 4 -->
+      <article class="project-card" id="p4">
+        <div class="project-header">
+          <div>
+            <span class="tag-gold">Bài 4 • Mục 4.4 / Giao tiếp &amp; hợp tác số</span>
+            <h2 style="margin-top:8px;">Công cụ hợp tác trực tuyến — Đề tài AI tạo sinh &amp; liêm chính học thuật</h2>
+          </div>
+        </div>
+        <p>
+          Điều phối dự án nhóm 5 người trong 1 tuần (đề tài <em>Tác động của AI tạo sinh đến tư duy phản biện và đạo đức, liêm chính học thuật</em>)
+          bằng hệ sinh thái <strong>Trello</strong>, <strong>Google Docs</strong>, <strong>Google Drive</strong> và <strong>Zalo</strong>.
+        </p>
+        <ul>
+          <li>Xử lý xung đột quan điểm bằng cách chuyển sang phân tích biện chứng hai chiều và bắt buộc chế độ <em>Suggesting</em>.</li>
+          <li>Chuẩn hóa cây thư mục Drive (4 thư mục con), ghim tin nhắn &amp; bình chọn trên Zalo.</li>
+        </ul>
+      </article>
+
+      <!-- Bài 5 -->
+      <article class="project-card" id="p5">
+        <div class="project-header">
+          <div>
+            <span class="tag-gold">Bài 5 • Mục 5.4 / Sáng tạo nội dung số</span>
+            <h2 style="margin-top:8px;">Dự án "Chi Chon Photobooth – Gói trọn thanh xuân" (Cẩm Khê, Phú Thọ)</h2>
+          </div>
+        </div>
+        <p>
+          Kết hợp <strong>Google Gemini</strong> (nghiên cứu &amp; kế hoạch 5 phần), <strong>Google Imagen 3</strong> (phối cảnh &amp; infographic)
+          và <strong>Canva AI</strong> (sửa lỗi chữ lặp, đổi khổ dọc TikTok/Facebook). Phân khúc giá 50.000–130.000đ, tệp khách hàng chính Gen Z/Alpha.
+        </p>
+        <div class="media-slot">
+          <img id="img-p5" alt="Ấn phẩm Chi Chon Photobooth" style="display:none;" />
+          <div style="font-size:0.86rem;color:var(--muted);">
+            Tải ảnh phối cảnh / infographic Chi Chon Photobooth:
+            <input type="file" accept="image/*" onchange="bindPreview(this, 'img-p5')" />
+          </div>
+        </div>
+      </article>
+
+      <!-- Bài 6 -->
+      <article class="project-card" id="p6">
+        <div class="project-header">
+          <div>
+            <span class="tag-gold">Bài 6 • Mục 6.4 / An toàn &amp; liêm chính học thuật</span>
+            <h2 style="margin-top:8px;">Sử dụng AI có trách nhiệm trong học tập &amp; nghiên cứu</h2>
+          </div>
+        </div>
+        <p>
+          Đối chiếu chính sách AI của <strong>ĐHQGHN</strong>, <strong>HUST</strong> và <strong>NEU</strong>; ghi nhật ký prompt (Google Gemini, 08/12/2026)
+          và xây dựng bộ <strong>6 nguyên tắc cá nhân</strong> (Human-in-the-Loop, Zero Copy-Paste, Double-Verification, Minh bạch, Bảo mật, Vùng học tập không AI).
+        </p>
+        <div class="media-slot">
+          <img id="img-p6" src="assets/ai_responsible_infographic.jpg" alt="Infographic Sử dụng AI có trách nhiệm" onclick="openLightbox(this.src)" onerror="this.style.display='none';" />
+          <div style="font-size:0.86rem;color:var(--muted);">
+            Đặt ảnh infographic vào <code>assets/ai_responsible_infographic.jpg</code> hoặc chọn tệp:
+            <input type="file" accept="image/*" onchange="bindPreview(this, 'img-p6')" />
+          </div>
+        </div>
+      </article>
+
+      <!-- Bổ sung: Phân tích diễn ngôn -->
+      <article class="project-card" id="p7">
+        <div class="project-header">
+          <div>
+            <span class="tag-gold">Báo cáo bổ sung • Phân tích diễn ngôn</span>
+            <h2 style="margin-top:8px;">So sánh Reuters vs. VnExpress (Hiệp định ART, G20 2026)</h2>
+          </div>
+        </div>
+        <table>
+          <thead>
+            <tr><th>Tiêu chí</th><th>Reuters (14/12/2026)</th><th>VnExpress (16/12/2026)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Sắc thái</td><td>Trung tính, thận trọng</td><td>Tích cực, thiện chí</td></tr>
+            <tr><td>Trọng tâm</td><td>Thuế quan, điều kiện thương mại, vấn đề bỏ ngỏ</td><td>Quan hệ ngoại giao, hợp tác, triển vọng</td></tr>
+          </tbody>
+        </table>
+      </article>
+    </section>
+
+    <!-- TAB 3: TỔNG KẾT -->
+    <section class="tab-panel" id="tab-summary">
+      <div class="grid-2">
+        <div class="card">
+          <h2>✨ Trải nghiệm &amp; Kỹ năng cốt lõi</h2>
+          <p>
+            Xây dựng Portfolio giúp mình hệ thống hóa toàn bộ quy trình số: từ tổ chức dữ liệu chuẩn mực, kiểm chứng nguồn học thuật
+            đến điều phối nhóm và dùng AI như trợ lý phản biện thay vì viết hộ.
+          </p>
+        </div>
+        <div class="card">
+          <h2>🧩 Điểm tâm đắc &amp; Thách thức</h2>
+          <p>
+            <strong>Tâm đắc:</strong> Gắn kết được dự án địa phương (Chi Chon Photobooth tại Cẩm Khê, Phú Thọ) với khung liêm chính học thuật.<br/>
+            <strong>Thách thức:</strong> Đồng bộ tên gọi/minh chứng giữa các bài nộp và kiểm soát lỗi chữ khi AI tạo infographic.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="lightbox" onclick="this.classList.remove('open')">
+    <img id="lightbox-img" alt="Xem phóng to" />
+  </div>
+
+  <footer>
+    Portfolio Số • <strong>Phùng Đức Duy (25030693)</strong> • Trường Đại học Khoa học Xã hội và Nhân văn (ĐHQGHN)
+  </footer>
+
+  <script>
+    // Tabs
+    document.querySelectorAll('.topbar .pill-btn[data-tab]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.topbar .pill-btn[data-tab]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const tab = btn.dataset.tab;
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        document.getElementById('tab-' + tab).classList.add('active');
+      });
+    });
+
+    // Project pills scroll/highlight
+    document.querySelectorAll('#project-pills .pill-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#project-pills .pill-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const el = document.getElementById(btn.dataset.target);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    // Image upload & Lightbox
+    function bindPreview(input, imgId) {
+      const file = input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        const img = document.getElementById(imgId);
+        img.src = e.target.result;
+        img.style.display = 'block';
+        img.onclick = () => openLightbox(e.target.result);
+      };
+      reader.readAsDataURL(file);
+    }
+    document.getElementById('portrait-input').addEventListener('change', function () {
+      const file = this.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        const img = document.getElementById('portrait-img');
+        img.src = e.target.result;
+        img.style.display = 'block';
+        document.getElementById('portrait-fallback').style.display = 'none';
+      };
+      reader.readAsDataURL(file);
+    });
+    function openLightbox(src) {
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox').classList.add('open');
+    }
+
+    // Curtain controls
+    const overlay = document.getElementById('curtain-overlay');
+    function openCurtain() {
+      overlay.classList.add('open');
+      burstSparkles();
+      startMusic();
+      setTimeout(() => overlay.classList.add('done'), 1350);
+    }
+    document.getElementById('open-curtain-btn').addEventListener('click', openCurtain);
+    document.getElementById('replay-curtain-btn').addEventListener('click', () => {
+      overlay.classList.remove('done');
+      requestAnimationFrame(() => overlay.classList.remove('open'));
+    });
+
+    // Canvas: Falling Petals + Sparkles
+    const canvas = document.getElementById('fx-canvas');
+    const ctx = canvas.getContext('2d');
+    let petalsEnabled = true;
+    let petals = [];
+    let sparks = [];
+
+    function resizeFx() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeFx);
+    resizeFx();
+
+    for (let i = 0; i < 34; i++) {
+      petals.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: 4 + Math.random() * 6,
+        vy: 0.7 + Math.random() * 1.2,
+        vx: -0.4 + Math.random() * 0.8,
+        rot: Math.random() * Math.PI * 2,
+        vRot: (Math.random() - 0.5) * 0.04,
+        color: Math.random() > 0.35 ? 'rgba(255, 224, 150, 0.85)' : 'rgba(251, 182, 206, 0.78)'
+      });
+    }
+
+    function burstSparkles() {
+      for (let k = 0; k < 4; k++) {
+        const cx = canvas.width * (0.2 + Math.random() * 0.6);
+        const cy = canvas.height * (0.18 + Math.random() * 0.35);
+        for (let i = 0; i < 32; i++) {
+          const a = (Math.PI * 2 * i) / 32;
+          const sp = 1.6 + Math.random() * 4.2;
+          sparks.push({ x: cx, y: cy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, alpha: 1, size: 1.5 + Math.random() * 2.2 });
+        }
+      }
+    }
+
+    function renderFx() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      if (petalsEnabled) {
+        for (const p of petals) {
+          p.x += p.vx + Math.sin(p.y * 0.015) * 0.45;
+          p.y += p.vy;
+          p.rot += p.vRot;
+          if (p.y > canvas.height + 20) { p.y = -16; p.x = Math.random() * canvas.width; }
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.ellipse(0, 0, p.r * 1.2, p.r * 0.62, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+      }
+
+      sparks = sparks.filter(s => s.alpha > 0.02);
+      for (const s of sparks) {
+        s.x += s.vx; s.y += s.vy; s.vy += 0.04; s.alpha -= 0.018;
+        ctx.save();
+        ctx.globalAlpha = s.alpha;
+        ctx.fillStyle = '#f6df85';
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+      requestAnimationFrame(renderFx);
+    }
+    renderFx();
+
+    document.getElementById('petals-btn').addEventListener('click', function () {
+      petalsEnabled = !petalsEnabled;
+      this.textContent = petalsEnabled ? '🌸 Cánh hoa: Bật' : '🌸 Cánh hoa: Tắt';
+      this.classList.toggle('active', petalsEnabled);
+    });
+
+    // Toggleable WebAudio Music
+    let audioCtx = null, timer = null, playing = false, step = 0;
+    const chord = [293.66, 369.99, 440.00, 587.33, 554.37, 440.00, 369.99, 493.88];
+    const musicBtn = document.getElementById('music-btn');
+
+    function tickNote() {
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(chord[step % chord.length], now);
+      gain.gain.setValueAtTime(0.0008, now);
+      gain.gain.exponentialRampToValueAtTime(0.055, now + 0.08);
+      gain.gain.exponentialRampToValueAtTime(0.0005, now + 1.25);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 1.3);
+      step++;
+    }
+    function startMusic() {
+      if (playing) return;
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      tickNote();
+      timer = setInterval(tickNote, 680);
+      playing = true;
+      musicBtn.textContent = '🎵 Nhạc: Bật';
+      musicBtn.classList.add('active');
+    }
+    function stopMusic() {
+      clearInterval(timer);
+      playing = false;
+      musicBtn.textContent = '🎵 Nhạc: Tắt';
+      musicBtn.classList.remove('active');
+    }
+    musicBtn.addEventListener('click', () => (playing ? stopMusic() : startMusic()));
+  </script>
+</body>
+</html>
